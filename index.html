@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>a little something for you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- floating hearts/stars background layer (populated by JS) -->
+<div class="bg-doodles" id="bgDoodles" aria-hidden="true"></div>
+
+<div class="phone-frame">
+
+  <!-- progress trail -->
+  <div class="progress-trail" id="progressTrail" aria-hidden="true"></div>
+
+  <!-- SCREEN 0 — PIN LOCK -->
+  <section class="screen active" id="screen-pin">
+    <div class="card">
+      <div class="doodle-char">🐻</div>
+      <h1 class="title">hi paww, tebak passwordnya</h1>
+      <p class="subtitle">i bet u knoww!!</p>
+
+      <div class="pin-dots" id="pinDots"></div>
+
+      <div class="keypad" id="keypad"></div>
+
+      <p class="clue">clue : <span id="clueText">tanggal lahirmu (DDMM)</span></p>
+      <p class="pin-error" id="pinError">coba lagi yaa~ 🥺</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 1 — READY? -->
+  <section class="screen" id="screen-ready">
+    <div class="card center">
+      <div class="doodle-char spin">💡</div>
+      <h1 class="title">are you readyy to open thisss?</h1>
+      <div class="btn-row">
+        <button class="btn btn-primary" data-next="screen-reveal">yess</button>
+        <button class="btn btn-outline" id="noBtn">noo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2 — REVEAL -->
+  <section class="screen" id="screen-reveal">
+    <div class="card center">
+      <div class="doodle-char float">🐣</div>
+      <h1 class="title" id="revealTitle">today, this pretty girl turns 22!</h1>
+      <p class="subtitle">happy birthday, my apayaaa... 🧐</p>
+      <button class="btn btn-primary" data-next="screen-readslow">open it </button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3 — READ SLOWLY -->
+  <section class="screen" id="screen-readslow">
+    <div class="card center">
+      <div class="doodle-char float">🌸</div>
+      <p class="subtitle big">okayy last one, i made something for your birthday, read it slowly okayyy, dari anak Teknik Ni BOSSSS!!!</p>
+      <button class="btn btn-round" data-next="screen-photo">klik</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 4 — PHOTO + CAPTION -->
+  <section class="screen" id="screen-photo">
+    <div class="card center">
+      <div class="photo-frame">
+        <img id="memoryPhoto" src="assets/photo.jpeg" alt="our memory" onerror="this.style.display='none'; this.parentElement.classList.add('photo-empty')">
+        <span class="photo-placeholder">ganti assets/photo.jpg dengan fotomu</span>
+      </div>
+      <p class="subtitle" id="photoCaption">thank you for being part of my days and making them feel special sowwy pke foto ini ak liat keren soalnya kalceerr</p>
+      <button class="btn btn-primary" data-next="screen-song">klik ini </button>
+    </div>
+  </section>
+
+  <!-- SCREEN 5 — OUR SONG -->
+  <section class="screen" id="screen-song">
+    <div class="card center">
+      <div class="doodle-char pulse">🎵</div>
+      <h1 class="title">your song 🎶</h1>
+      <button class="btn btn-primary" data-next="screen-spotify">lanjut →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 6 — SPOTIFY EMBED -->
+  <section class="screen" id="screen-spotify">
+    <div class="card center">
+      <p class="subtitle">dengerin sambil baca surat terakhirnya yaa</p>
+      <div class="spotify-embed">
+        <!-- Ganti src dengan link embed spotify kalian:
+             buka lagu di Spotify > Share > Embed track -->
+        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1vg0ZHaTvBwlNxLxyYrEvP?utm_source=generator&si=ec1b25cd90734314" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+      <button class="btn btn-primary" data-next="screen-letter">lanjut →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 7 — FINAL LETTER -->
+  <section class="screen" id="screen-letter">
+    <div class="card center letter-card">
+      <h1 class="title">happy birthday, my apaayakkk.....🫣</h1>
+      <div class="letter-text" id="letterText">
+        <p>On your special day, I just want to remind you how grateful I am to have you in my life. Thank you for being the amazing person you are&mdash;kind, loving, and easy to be around, you make things feel a little brighter just by being there.</p>
+        <p>I hope this new year of your life brings you happiness, peace, and everything you've been hoping for. May every step forward feel a little lighter, and may you always be surrounded by people who truly appreciate you.</p>
+        <p>Happy birthday!!!. I hope it's a great one. &mdash;always.</p>
+      </div>
+      <button class="btn btn-outline replay-btn" id="replayBtn">replay lgi dri awal klo mau</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
